@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multi Demos Three.js</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark custom-navbar sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">
+        <i class="bi bi-boxes me-2"></i>Three.js Demo App
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menuNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#demos">Demos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#programador">Programador</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="inicio" class="hero-section">
+    <div class="container py-5">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+          <div class="glass-box p-4 p-md-5">
+            <span class="badge-demo mb-3">Bootstrap 5 + Three.js + estilo moderno</span>
+            <h1 class="display-4 fw-bold mb-3">Cuatro demos 3D en una sola ventana</h1>
+            <p class="lead text-light-secondary">
+              Visualización integrada de los ejemplos:
+              <strong>Minecraft</strong>,
+              <strong>Map Controls</strong>,
+              <strong>Orbit Controls</strong> y
+              <strong>Pointer Lock</strong>.
+            </p>
+            <a href="#demos" class="btn btn-neon mt-2">
+              <i class="bi bi-play-circle me-2"></i>Ver demos
+            </a>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="stats-panel">
+            <div class="stat-item">
+              <h2>4</h2>
+              <p>Demos simultáneas</p>
+            </div>
+            <div class="stat-item">
+              <h2>3D</h2>
+              <p>Interacción en tiempo real</p>
+            </div>
+            <div class="stat-item">
+              <h2>UI</h2>
+              <p>Diseño atractivo</p>
+            </div>
+            <div class="stat-item">
+              <h2>FPS</h2>
+              <p>Navegación y control</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEMOS -->
+  <section id="demos" class="container pb-5">
+    <div class="section-title mb-4">
+      <h2 class="fw-bold">Panel de demos</h2>
+      <p class="text-light-secondary">Cada tarjeta contiene un ejemplo oficial de Three.js embebido.</p>
+    </div>
+
+    <div class="row g-4">
+      <!-- Minecraft -->
+      <div class="col-12 col-lg-6">
+        <div class="demo-card">
+          <div class="demo-card-header">
+            <div>
+              <h3>Minecraft Style</h3>
+              <p>Terreno voxel y desplazamiento</p>
+            </div>
+            <span class="demo-label green">Geometry</span>
+          </div>
+          <div class="demo-frame-wrap">
+            <iframe
+              src="https://threejs.org/examples/webgl_geometry_minecraft.html"
+              title="Minecraft Demo"
+              loading="lazy"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+      </div>
+
+      <!-- Map Controls -->
+      <div class="col-12 col-lg-6">
+        <div class="demo-card">
+          <div class="demo-card-header">
+            <div>
+              <h3>Map Controls</h3>
+              <p>Paneo y zoom tipo mapa</p>
+            </div>
+            <span class="demo-label blue">Controls</span>
+          </div>
+          <div class="demo-frame-wrap">
+            <iframe
+              src="https://threejs.org/examples/misc_controls_map.html"
+              title="Map Controls Demo"
+              loading="lazy"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+      </div>
+
+      <!-- Orbit Controls -->
+      <div class="col-12 col-lg-6">
+        <div class="demo-card">
+          <div class="demo-card-header">
+            <div>
+              <h3>Orbit Controls</h3>
+              <p>Rotación y exploración orbital</p>
+            </div>
+            <span class="demo-label purple">Orbit</span>
+          </div>
+          <div class="demo-frame-wrap">
+            <iframe
+              src="https://threejs.org/examples/misc_controls_orbit.html"
+              title="Orbit Controls Demo"
+              loading="lazy"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pointer Lock -->
+      <div class="col-12 col-lg-6">
+        <div class="demo-card">
+          <div class="demo-card-header">
+            <div>
+              <h3>Pointer Lock</h3>
+              <p>Movimiento en primera persona</p>
+            </div>
+            <span class="demo-label orange">FPS</span>
+          </div>
+          <div class="demo-frame-wrap">
+            <iframe
+              src="https://threejs.org/examples/misc_controls_pointerlock.html"
+              title="Pointer Lock Demo"
+              loading="lazy"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INFO -->
+  <section class="container pb-5">
+    <div class="glass-box p-4">
+      <h2 class="fw-bold mb-3">Información</h2>
+      <p class="mb-2">
+        Esta aplicación integra cuatro demos distintas de Three.js en una sola interfaz.
+      </p>
+      <p class="mb-0">
+        Para la demo de <strong>Pointer Lock</strong>, da clic dentro de la escena para activar el control.
+      </p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="programador" class="custom-footer">
+    <div class="container py-4">
+      <div class="row align-items-center g-3">
+        <div class="col-md-8">
+          <h5 class="mb-1">Datos del programador</h5>
+          <p class="mb-1"><strong>Nombre:</strong> Verde Espitia Jennifer Paola</p>
+          <p class="mb-0"><strong>Carrera:</strong> ITICS</p>
+        </div>
+        <div class="col-md-4 text-md-end">
+          <span class="footer-pill">
+            <i class="bi bi-code-slash me-2"></i>Aplicación Multi Demo 3D
+          </span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
