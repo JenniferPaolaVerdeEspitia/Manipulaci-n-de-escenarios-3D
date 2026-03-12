@@ -1,152 +1,134 @@
 :root {
+  --nav-h: 56px;
+  --hero-h: 78px;
+  --footer-h: 42px;
   --bg1: #07111f;
   --bg2: #0b1730;
-  --bg3: #111c3d;
-  --glass: rgba(255, 255, 255, 0.08);
-  --line: rgba(255, 255, 255, 0.12);
-  --text: #f3f7ff;
-  --muted: #b9c7dc;
-  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --bg3: #121f40;
+  --glass: rgba(255,255,255,0.07);
+  --line: rgba(255,255,255,0.12);
+  --text: #f5f7ff;
+  --muted: #b8c6dc;
+  --shadow: 0 10px 24px rgba(0,0,0,.28);
 }
 
-html {
-  scroll-behavior: smooth;
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
 }
 
 body {
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
   color: var(--text);
   background:
-    radial-gradient(circle at top left, rgba(124, 58, 237, 0.25), transparent 25%),
-    radial-gradient(circle at top right, rgba(56, 189, 248, 0.18), transparent 25%),
+    radial-gradient(circle at top left, rgba(124,58,237,.18), transparent 20%),
+    radial-gradient(circle at top right, rgba(56,189,248,.12), transparent 20%),
     linear-gradient(135deg, var(--bg1), var(--bg2), var(--bg3));
 }
 
-.custom-navbar {
-  background: rgba(4, 10, 20, 0.8);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(255,255,255,0.08);
-}
-
-.hero-section {
-  padding-top: 30px;
-}
-
-.glass-box {
-  background: var(--glass);
-  border: 1px solid var(--line);
-  border-radius: 24px;
-  backdrop-filter: blur(14px);
-  box-shadow: var(--shadow);
-}
-
-.badge-demo {
-  display: inline-block;
-  padding: 10px 16px;
-  border-radius: 999px;
-  background: rgba(56, 189, 248, 0.12);
-  border: 1px solid rgba(56, 189, 248, 0.3);
-  color: #bdefff;
-  font-size: 0.9rem;
-}
-
-.btn-neon {
-  border: none;
-  border-radius: 999px;
-  padding: 12px 24px;
-  color: white;
-  background: linear-gradient(135deg, #0ea5e9, #7c3aed);
-  box-shadow: 0 8px 25px rgba(124, 58, 237, 0.45);
-  transition: 0.25s ease;
-}
-
-.btn-neon:hover {
-  color: white;
-  transform: translateY(-2px);
-}
-
-.text-light-secondary {
-  color: var(--muted);
-}
-
-.stats-panel {
+.app-shell {
+  height: 100vh;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
+  grid-template-rows: var(--nav-h) var(--hero-h) 1fr var(--footer-h);
 }
 
-.stat-item {
-  background: rgba(255,255,255,0.08);
-  border: 1px solid rgba(255,255,255,0.1);
-  border-radius: 20px;
-  padding: 20px;
-  text-align: center;
-  box-shadow: var(--shadow);
+.custom-navbar {
+  height: var(--nav-h);
+  background: rgba(6,10,20,.82);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255,255,255,.08);
 }
 
-.stat-item h2 {
+.top-hero {
+  height: var(--hero-h);
+  display: flex;
+  align-items: center;
+}
+
+.hero-box {
+  width: 100%;
+  padding: 8px 0;
+}
+
+.hero-box h1 {
   margin: 0;
-  font-size: 2rem;
-  color: white;
+  font-size: clamp(1.5rem, 3vw, 2.7rem);
+  font-weight: 800;
+  line-height: 1.1;
 }
 
-.stat-item p {
-  margin: 6px 0 0;
+.hero-box p {
+  margin: 4px 0 0;
   color: var(--muted);
+  font-size: 0.95rem;
 }
 
-.section-title h2 {
-  color: white;
+.main-grid {
+  min-height: 0;
+  padding-bottom: 8px;
+}
+
+.main-grid .row {
+  margin: 0;
 }
 
 .demo-card {
-  background: rgba(255,255,255,0.07);
-  border: 1px solid rgba(255,255,255,0.12);
-  border-radius: 24px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--glass);
+  border: 1px solid var(--line);
+  border-radius: 18px;
   overflow: hidden;
   box-shadow: var(--shadow);
   backdrop-filter: blur(10px);
 }
 
-.demo-card-header {
-  padding: 18px 20px;
+.demo-head {
+  min-height: 62px;
+  padding: 10px 14px 8px;
   display: flex;
   justify-content: space-between;
   align-items: start;
   gap: 10px;
 }
 
-.demo-card-header h3 {
+.demo-head h3 {
   margin: 0;
-  font-size: 1.4rem;
-}
-
-.demo-card-header p {
-  margin: 4px 0 0;
-  color: var(--muted);
-}
-
-.demo-label {
-  padding: 8px 14px;
-  border-radius: 999px;
-  font-size: 0.8rem;
+  font-size: 1.1rem;
   font-weight: 700;
-  white-space: nowrap;
 }
 
-.green { background: rgba(34, 197, 94, 0.14); color: #86efac; }
-.blue { background: rgba(59, 130, 246, 0.14); color: #93c5fd; }
-.purple { background: rgba(168, 85, 247, 0.14); color: #d8b4fe; }
-.orange { background: rgba(249, 115, 22, 0.14); color: #fdba74; }
-
-.demo-frame-wrap {
-  width: 100%;
-  height: 460px;
-  background: #0a0f1f;
-  border-top: 1px solid rgba(255,255,255,0.08);
+.demo-head p {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
 }
 
-.demo-frame-wrap iframe {
+.open-link {
+  color: #cfe4ff;
+  font-size: 1.05rem;
+  text-decoration: none;
+  padding-top: 2px;
+}
+
+.open-link:hover {
+  color: white;
+}
+
+.demo-frame {
+  flex: 1;
+  min-height: 0;
+  border-top: 1px solid rgba(255,255,255,.08);
+}
+
+.demo-frame iframe {
   width: 100%;
   height: 100%;
   border: none;
@@ -154,33 +136,54 @@ body {
   background: #000;
 }
 
-.custom-footer {
-  margin-top: 30px;
-  background: rgba(0,0,0,0.28);
-  border-top: 1px solid rgba(255,255,255,0.08);
-  backdrop-filter: blur(12px);
+.app-footer {
+  height: var(--footer-h);
+  display: flex;
+  align-items: center;
+  background: rgba(0,0,0,.22);
+  border-top: 1px solid rgba(255,255,255,.08);
+  font-size: 0.9rem;
+  color: #eaf2ff;
 }
 
-.footer-pill {
-  display: inline-block;
-  padding: 12px 18px;
-  border-radius: 999px;
-  background: rgba(255,255,255,0.08);
-  border: 1px solid rgba(255,255,255,0.1);
-}
+/* Ajuste para laptops medianas */
+@media (max-width: 1200px) {
+  :root {
+    --hero-h: 72px;
+    --footer-h: 38px;
+  }
 
-@media (max-width: 991px) {
-  .demo-frame-wrap {
-    height: 360px;
+  .demo-head h3 {
+    font-size: 1rem;
+  }
+
+  .demo-head p {
+    font-size: 0.8rem;
   }
 }
 
-@media (max-width: 575px) {
-  .stats-panel {
-    grid-template-columns: 1fr;
+/* En pantallas pequeñas sí conviene volver al scroll */
+@media (max-width: 768px) {
+  html, body {
+    overflow: auto;
   }
 
-  .demo-frame-wrap {
+  .app-shell {
+    height: auto;
+    display: block;
+  }
+
+  .top-hero,
+  .custom-navbar,
+  .app-footer {
+    height: auto;
+  }
+
+  .main-grid .col-6 {
+    width: 100%;
+  }
+
+  .demo-frame {
     height: 280px;
   }
 }
